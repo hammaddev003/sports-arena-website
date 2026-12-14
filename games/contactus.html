@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports.Info</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <script src="bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+       /* Custom CSS styles */
+   label{
+    /* color: yellow; */
+    font-size: x-large;
+   }
+
+   .main_div {
+    background: #9898ab;box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);padding: 25px;
+   }
+  </style>
+    
+</head>
+<body>
+  
+  <nav class="navbar nav-bar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <div class="col-4">
+        <a class="navbar-brand" href="#"><img src="logo.png" style="max-width: 100%; height: auto;" id="logo" alt=""></a>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span><img width="30" height="30" src="https://img.icons8.com/ios/50/FFFFFF/menu-squared-2.png" alt="menu-squared-2"/></span>
+      </button>
+      <div class="col-8">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navul">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html" id="nava">HOME</a>
+            </li>
+            <li class="nav-item dropdown ">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                id="nava">
+                SPORTS
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark   dro" aria-labelledby="navbardropdown">
+                <li><a class="dropdown-item" href="football.html">Football</a></li>
+                <li><a class="dropdown-item" href="judo.html">Judo</a></li>
+                <li><a class="dropdown-item" href="tennis.html">Tennis</a></li>
+                <li><a class="dropdown-item" href="motorcycleracing.html">Motorcycle Racing</a></li>
+                <li><a class="dropdown-item" href="volleyball.html">Volley Ball</a></li>
+                <li><a class="dropdown-item" href="golf.html">Golf</a></li>
+                <li><a class="dropdown-item" href="chess.html">Chess</a></li>
+                <li><a class="dropdown-item" href="billiards.html">Billiards</a></li>
+                <li><a class="dropdown-item" href="badminton.html">Badminton</a></li>
+                <li><a class="dropdown-item" href="swimming.html">Swimming</a></li>
+                <li><a class="dropdown-item" href="athletics.html">Athletics</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contactus.html" id="nava">CONTACT US</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutus.html" id="nava">ABOUT US</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="review.html" id="nava">REVIEW</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+
+  <!-- form -->
+  <div class="container bg-dark mt-5">
+    <div class="row main_div" style="background: #9898ab;">
+      <h1 class="text-warning text-center" style="color: black !important;">Contact Form</h1>
+      <form action="">
+        <div>
+          <label for="nm">Name</label>
+          <input type="text" class="form-control" id="nm">
+          <label for="" id="nameerror"></label>
+  
+      </div>
+      <div>
+        <label for="em">Email</label>
+        <input type="text" class="form-control" id="em">
+        <label for="" id="emailerror"></label>
+  
+    </div>
+    <div>
+      <label for="mess">Message</label>
+      <textarea name="" id="mess" cols="30" rows="10" class="form-control"></textarea>
+      <label for="" id="textareaerror"></label>
+  </div>
+  <div class="d-grid gap-2 col-6 mx-auto mb-5">
+    <input onclick=" validate()" type="button" value="Submit" class="btn-warning btn btn-lg" style="
+    background-color: #074980; border-color: #074980;     color: white;
+    ">
+  </div>
+      </form>
+    </div>
+   </div>
+         <script>
+          function validate(){
+          var name = document.getElementById("nm").value;
+          var email = document.getElementById("em").value;
+          var textarea = document.getElementById("mess").value;
+  
+          var namePattern = /^[A-Za-z ]{3,12}$/;
+          var emailPattern = /^[a-zA-Z-.]{3,}[0,9]{0,9}@[a-zA-Z]{3,}[.]{1}[a-zA-Z]{2,6}$/;
+  if(namePattern.test(name)){
+    document.getElementById("nameerror").innerHTML = "";
+  }else{
+    document.getElementById("nameerror").innerHTML = "Name is invalid";
+    document.getElementById("nameerror").style.color= "red";
+  
+  }
+  if(emailPattern.test(email)){
+    document.getElementById("emailerror").innerHTML = "";
+  }else{
+    document.getElementById("emailerror").innerHTML = "Email is invalid";
+    document.getElementById("emailerror").style.color= "red";
+  
+  }
+  if(textarea != 0){
+    document.getElementById("textareaerror").innerHTML = "";
+  
+  }else if(textarea==0){
+    document.getElementById("textareaerror").innerHTML = "Write Your Message";
+    document.getElementById("textareaerror").style.color= "red";
+  
+  }if(namePattern.test(name) != 0 && emailPattern.test(email) && textarea !=0){
+  document.getElementById("nm").value="";
+  document.getElementById("em").value="";
+  document.getElementById("mess").value="";
+          }
+        }  
+        // function validate() {
+        //       var userInput = alert("Thank You for Submitting");
+              
+        //   }
+  
+    
+        
+  
+  
+         </script> 
+  
+         
+       
+  <div class="container">
+    <div class="row">
+      <div class="col " style="width: 100%;">
+        <h2 class="text-center mt-3" style="text-align: center;"><b>Live Location</b></h2>
+        <div class="map-container">
+          <iframe  style="width: 100%; "src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d28945.64212896037!2d67.01593943078211!3d24.92507630703884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAPTECH!5e0!3m2!1sen!2s!4v1709101969925!5m2!1sen!2s" width="" height="450" style="border:0;" allowfullscreen="" loading="fast" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          
+          <div id="map"></div>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+    
+  
+   
+    <!-- footer -->
+    <footer class="text-center bg-body-tertiary">
+      <!-- Grid container -->
+      <div class="container-fluid foo pt-4 g-0 mt-5">
+        <!-- Section: Social media -->
+        <section class="mb-4">
+          <!-- Facebook -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://www.google.com/search?q=fb&rlz=1C1GCEU_enPK864PK864&oq=fb&gs_lcrp=EgZjaHJvbWUyFAgAEEUYORhDGIMBGLEDGIAEGIoFMhIIARAuGEMYxwEY0QMYgAQYigUyEggCEAAYQxiDARixAxiABBiKBTIPCAMQLhhDGNQCGIAEGIoFMhMIBBAuGIMBGMcBGLEDGNEDGIAEMhIIBRAAGEMYgwEYsQMYgAQYigUyDAgGEC4YQxiABBiKBTIGCAcQRRg" target="_blank" role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-facebook-f"></i></a>
+    
+          <!-- Twitter -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://www.google.com/search?gs_ssp=eJzj4tLP1TfIyDMsS05XYDRgdGDwYi8pzywpSS0CAFnOB00&q=twitter&rlz=1C" target="_blank" role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-twitter"></i></a>
+    
+          <!-- Google -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://www.google.com/search?gs_ssp=eJzj4tTP1TcwMU02T1JgNGB0YPBiS8_PT89JBQBASQXT&q=google&rlz=1C1GC"  target="_blank" role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-google"></i></a>
+    
+          <!-- Instagram -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://www.google.com/search?q=instagram&rlz=1C1GCEU_enPK864PK864&oq=ins&gs_lcrp=EgZjaHJvbWUqFQgBEA"  target="_blank"role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-instagram"></i></a>
+    
+          <!-- Linkedin -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://pk.linkedin.com/" target="_blank" role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-linkedin"></i></a>
+          <!-- Github -->
+          <a data-mdb-ripple-init class="btn btn-link btn-floating btn-lg text-body m-1" href="https://www.google.com/search?gs_ssp=eJzj4tLP1TcoqiwoyE1XYDRgdGDwYkvPLMkoTQIAWC4HFA&q=github&rlz=1C1"  target="_blank" role="button"
+            data-mdb-ripple-color="dark"><i class="fab fa-github"></i></a>
+        </section>
+        <!-- Section: Social media -->
+         <!-- Copyright -->
+      <div class="text-center foo p-3" id="copy">
+        © 2020 Copyright:  sports.info\.com
+      
+      </div>
+    </div>
+    </footer>
+    <!-- Grid container -->
+
+   
+
+  <script>
+    import { Ripple, initMDB } from "mdb-ui-kit";
+
+    initMDB({ Ripple });
+  </script>
+
+
+</body>
+</html>
